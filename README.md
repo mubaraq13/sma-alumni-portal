@@ -1,36 +1,110 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SMA Alumni Portal
 
-## Getting Started
+Portal alumni SMA dengan fitur pendaftaran, profil alumni, galeri kegiatan, majalah digital, dan peta distribusi alumni berbasis Next.js 15.
 
-First, run the development server:
+## Fitur Utama
+
+### Halaman Publik
+- **Beranda** - Landing page dengan informasi singkat portal
+- **Berita & Artikel** - Berita dan artikel terbaru dari alumni
+- **Kegiatan** - Dokumentasi kegiatan alumni
+- **Prestasi** - Prestasi siswa dan alumni
+- **Acara** - Jadwal acara dan reuni
+- **Majalah Digital** - Baca majalah alumni secara online
+- **Informasi** - Informasi umum tentang sekolah dan alumni
+- **Penelusuran Alumni** - Cari dan filter alumni berdasarkan kriteria
+- **Jumlah Alumni** - Statistik dan distribusi alumni
+
+### Halaman Alumni
+- **Dashboard Alumni** - Kelola profil dan data pribadi
+- **Profil** - Edit informasi profil alumni
+
+### Admin Panel
+- **Kelola Alumni** - CRUD data alumni
+- **Kelola Konten** - Manajemen berita, kegiatan, prestasi, acara
+- **Kelola Majalah** - Upload dan kelola majalah digital
+- **Kelola Pengurus** - Kelola data pengurus alumni
+
+## Struktur Proyek
+
+```
+sma-alumni-portal/
+├── public/                 # Asset statis (gambar, ikon)
+├── src/
+│   ├── actions/            # Server Actions untuk mutations
+│   │   ├── auth.ts         # Autentikasi
+│   │   ├── contents.ts     # CRUD konten
+│   │   ├── leaders.ts      # CRUD pengurus
+│   │   ├── magazines.ts    # CRUD majalah
+│   │   └── profile.ts      # Profil alumni
+│   ├── app/
+│   │   ├── (auth)/         # Halaman autentikasi
+│   │   │   ├── login/      # Login page
+│   │   │   └── register/   # Register page
+│   │   ├── (public)/       # Halaman publik
+│   │   │   ├── acara/      # Halaman acara
+│   │   │   ├── berita/     # Halaman berita
+│   │   │   ├── informasi/  # Halaman informasi
+│   │   │   ├── kegiatan/   # Halaman kegiatan
+│   │   │   ├── konten/     # Detail konten dinamis [slug]
+│   │   │   ├── majalah/    # Halaman majalah
+│   │   │   ├── prestasi/   # Halaman prestasi
+│   │   │   └── ...
+│   │   ├── admin/          # Admin panel
+│   │   │   ├── alumni/     # Kelola alumni
+│   │   │   ├── konten/     # Kelola konten
+│   │   │   ├── majalah/    # Kelola majalah
+│   │   │   └── pengurus/   # Kelola pengurus
+│   │   ├── alumni/         # Halaman alumni
+│   │   │   ├── profil/     # Profil alumni
+│   │   │   └── page.tsx    # Dashboard alumni
+│   │   └── auth/           # Auth callback route
+│   ├── components/
+│   │   ├── dashboard/      # Komponen admin
+│   │   ├── maps/           # Komponen peta alumni
+│   │   ├── public/         # Komponen publik
+│   │   └── ui/             # Komponen UI (shadcn/ui)
+│   ├── lib/                # Utility functions
+│   │   └── indonesia-coords.ts
+│   └── types/              # TypeScript types
+│       └── database.ts
+├── .env.local              # Environment variables
+├── components.json         # shadcn/ui config
+├── next.config.ts          # Next.js config
+├── postcss.config.mjs      # PostCSS config
+└── package.json
+```
+
+## Tech Stack
+
+- **Framework:** Next.js 15 (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS
+- **UI Components:** shadcn/ui
+- **Database:** (Configure sesuai kebutuhan)
+- **Authentication:** NextAuth.js / Custom Auth
+
+## Menjalankan Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka [http://localhost:3000](http://localhost:3000) di browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Deploy ke Vercel atau platform pilihan:
 
-## Learn More
+```bash
+# Vercel (recommended)
+vercel deploy
 
-To learn more about Next.js, take a look at the following resources:
+# Atau build production
+npm run build
+npm start
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Lisensi
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
